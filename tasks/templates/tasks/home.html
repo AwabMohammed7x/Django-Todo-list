@@ -1,0 +1,26 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}الرئيسية{% endblock %}
+
+{% block content %}
+    <div class="jumbotron">
+        <h1 class="display-4">مرحباً بك في نظام إدارة المهام!</h1>
+        <p class="lead">هذا النظام سيساعدك على إدارة مهامك بفعالية.</p>
+        <hr class="my-4">
+        <p>يمكنك إضافة مهام جديدة، وتحديثها، وحذفها كما يناسب.</p>
+        <div class="container text-center mt-5" style="background-color: #4616f3">
+    <div class="jumbotron p-5 bg-light rounded-3 shadow-smcard p-3">
+        <p class="lead text-muted">تنظيم وقتك بذكاء يبدأ من هنا.</p>
+        <hr class="my-4">
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'task_list' %}" class="btn btn-primary btn-lg px-4">عرض كل المهام</a>
+            
+            <a href="{% url 'add_task' %}" class="btn btn-success btn-lg px-4">
+                <span class="fw-bold">+</span> إضافة مهمة جديدة
+            </a>
+        </div>
+    </div>
+</div>
+    </div>
+{% endblock %}  

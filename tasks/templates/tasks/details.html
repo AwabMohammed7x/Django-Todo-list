@@ -1,0 +1,17 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Task Details{% endblock %}
+
+{% block content %}
+    <h1 class="card-title ">Task Details</h1>
+<div class="card mb-3 p-3" style="background-color: #4616f3; color: white; border-radius: 15px;">
+    <strong class="card-title ">Title:</strong> {{ task.title }}
+    <strong class="card-text">Description:</strong> {{ task.descriptions }}
+    <strong class="card-text">Created At:</strong> {{ task.created_at|date:"F j, Y, g:i a" }}
+    <strong class="card-text">Status:</strong> {{ task.status }}
+    <div class="card-footer">
+        <a href="{% url 'task_list' %}" class="btn btn-secondary hover:bg-purple-600 possible">Back to List</a>
+        <a href="{% url 'update_task' task.id %}" class="btn btn-primary hover:bg-blue-600 possible">Update</a>
+    </div>
+</div>
+{% endblock %}

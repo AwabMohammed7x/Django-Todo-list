@@ -1,0 +1,12 @@
+{% extends 'tasks/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}إضافة مهمة{% endblock %}
+
+{% block content %}
+    <h2>إضافة مهمة جديدة</h2>
+    <form method="post" class="mt-4" style="color: #ffffff; background-color: #4616f3; padding: 20px; border-radius: 10px;">
+        {% csrf_token %}
+        {{ form|crispy }} 
+        <button type="submit" class="btn btn-primary col-md-2">حفظ</button>
+    </form>
+{% endblock %}
