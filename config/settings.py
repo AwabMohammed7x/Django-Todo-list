@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'tasks',
     'crispy_forms',
-    'crispy_bootstrap5'
+    'crispy_bootstrap5',
+    'accounts'
 ]
 
 
@@ -62,7 +63,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -128,3 +129,12 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# الاسم البرمجي لصفحة اللوكن جوه الـ accounts url (غالباً بيكون اسمه 'login')
+LOGIN_URL = 'login'  
+
+# بعد ما المستخدم يسجل دخوله بنجاح، ديجانجو ح يحوله طوالي لصفحة لستة المهام
+LOGIN_REDIRECT_URL = 'task_list'
+
+# بعد ما يعمل تسجيل خروج، يرجعه لصفحة الهوم أو اللوكن
+LOGOUT_REDIRECT_URL = 'home'

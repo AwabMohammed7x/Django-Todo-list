@@ -28,5 +28,6 @@ urlpatterns = [
     path("delete_task/<int:pk>/", views.Delete_task.as_view(), name="delete_task"),
     path("about/", views.About.as_view(), name="about"),
     path("report/",views.Formview.as_view(),name="report"),
-    path("details/<int:pk>/", views.Details.as_view(), name="details")
+    path("details/<int:pk>/", views.Details.as_view(), name="details"),
+    path('task/<int:pk>/complete/', views.complete_task_action, name='complete_task_action'),
 ]
